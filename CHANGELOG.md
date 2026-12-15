@@ -4,6 +4,14 @@ All notable changes to this plugin will be documented in this file.
 
 ---
 
+## Version 2.1.22-64bit
+
+### Fixed in Version 2.1.22-64bit
+
+- **Session renewal:** Fixed an issue that could reopen the API setup screen or interrupt library access when Blizzard redirected sign-in to a different region than the one selected for games.
+
+---
+
 ## Version 2.1.21-64bit
 
 ### Fixed in Version 2.1.21-64bit

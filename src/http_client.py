@@ -23,6 +23,11 @@ from region_helper import _found_region, guess_region
 
 log = logging.getLogger(__name__)
 
+# Blizzard can route a global sign-in to an account region other than the game API region.
+REGIONAL_ACCOUNT_HOSTS = frozenset(
+    f'{region}.account.battle.net' for region in ('eu', 'us', 'kr', 'tw')
+)
+
 
 def raise_for_oauth_service_error(status_code):
     """Keep temporary OAuth service failures separate from rejected credentials."""
@@ -172,7 +177,7 @@ class AuthenticatedHttpClient(object):
                          urlsplit(self.blizzard_battlenet_login_url).hostname}
         if self.region != 'cn':
             allowed_hosts.update({'oauth.battle.net', 'account.battle.net', 'account.blizzard.com'})
-            allowed_hosts.add(f'{self.region}.account.battle.net')
+            allowed_hosts.update(REGIONAL_ACCOUNT_HOSTS)
         try:
             with requests.Session() as session:
                 session.cookies.update(self._require_session().cookies)
@@ -234,8 +239,8 @@ class AuthenticatedHttpClient(object):
         if self.region == 'cn':
             return False
         origin = 'https://account.battle.net'
-        allowed_hosts = {'account.battle.net', 'oauth.battle.net',
-                         f'{self.region}.battle.net', f'{self.region}.account.battle.net'}
+        allowed_hosts = {'account.battle.net', 'oauth.battle.net', f'{self.region}.battle.net'}
+        allowed_hosts.update(REGIONAL_ACCOUNT_HOSTS)
         url = origin + '/oauth2/authorization/account-settings'
         try:
             with requests.Session() as session:
