@@ -246,6 +246,11 @@ class AuthenticatedHttpClient(object):
             with requests.Session() as session:
                 session.cookies.update(self._require_session().cookies)
                 self._remove_legacy_server_sessions(session.cookies)
+                # The account website uses its own OAuth client. Reusing the
+                # plugin's OAuth web session can leave it on an error page.
+                for cookie in list(session.cookies):
+                    if cookie.name == 'SESSIONID' and cookie.domain.lstrip('.') == 'oauth.battle.net':
+                        session.cookies.clear(cookie.domain, cookie.path, cookie.name)
                 session.headers['User-Agent'] = FIREFOX_AGENT
                 for _ in range(10):
                     parsed = urlsplit(url)

@@ -4,6 +4,14 @@ All notable changes to this plugin will be documented in this file.
 
 ---
 
+## Version 2.1.23-64bit
+
+### Fixed in Version 2.1.23-64bit
+
+- **Library import:** Starts a fresh OAuth web session for the Battle.net account website when restoring library access, so games can be imported when an existing session would leave Galaxy showing only cached or locally detected titles and the default catalog.
+
+---
+
 ## Version 2.1.22-64bit
 
 ### Fixed in Version 2.1.22-64bit
